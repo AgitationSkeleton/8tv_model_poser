@@ -1,0 +1,519 @@
+{
+  "kybo_rin": {
+    "label": "Kybo Rin",
+    "height_m": 2.6190000743865967,
+    "source_height_m": 2.6190000743865967,
+    "rigid": [
+      "Torso",
+      "Head",
+      "Robe",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "Saber"
+    ],
+    "file": "actors/kybo_rin/model.glb",
+    "thumb": "actors/kybo_rin/thumb.webp"
+  },
+  "flyleno_orig_stagehand": {
+    "label": "Stagehand",
+    "height_m": 2.4381000669002533,
+    "source_height_m": 2.4381000669002533,
+    "rigid": [
+      "Torso",
+      "Head",
+      "Robe",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand"
+    ],
+    "poses": {
+      "idle": {},
+      "wave": {
+        "RightArm": [
+          -1,
+          0,
+          -0.7
+        ],
+        "RightForeArm": [
+          -1.4,
+          0,
+          0
+        ],
+        "Head": [
+          0,
+          -0.24,
+          0.1
+        ]
+      }
+    },
+    "file": "actors/flyleno_orig_stagehand/model.glb",
+    "thumb": "actors/flyleno_orig_stagehand/thumb.webp"
+  },
+  "flyleno_orig_heckler": {
+    "label": "Heckler",
+    "height_m": 2.4381000669002533,
+    "source_height_m": 2.4381000669002533,
+    "rigid": [
+      "Torso",
+      "Head",
+      "Robe",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand"
+    ],
+    "poses": {
+      "idle": {},
+      "wave": {
+        "RightArm": [
+          -1,
+          0,
+          -0.7
+        ],
+        "RightForeArm": [
+          -1.4,
+          0,
+          0
+        ],
+        "Head": [
+          0,
+          -0.24,
+          0.1
+        ]
+      }
+    },
+    "file": "actors/flyleno_orig_heckler/model.glb",
+    "thumb": "actors/flyleno_orig_heckler/thumb.webp"
+  },
+  "flyleno_orig_audience": {
+    "label": "Audience Member",
+    "height_m": 2.039849963903427,
+    "source_height_m": 2.039849963903427,
+    "rigid": [
+      "Torso",
+      "Head",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand"
+    ],
+    "poses": {
+      "idle": {},
+      "cheer": {
+        "RightArm": [
+          -2,
+          0,
+          -0.5
+        ],
+        "LeftArm": [
+          -2,
+          0,
+          0.5
+        ]
+      }
+    },
+    "file": "actors/flyleno_orig_audience/model.glb",
+    "thumb": "actors/flyleno_orig_audience/thumb.webp"
+  },
+  "flyleno_orig_frog": {
+    "label": "Frog",
+    "height_m": 2.637618196129799,
+    "source_height_m": 2.637618196129799,
+    "rigid": [
+      "Torso",
+      "Head",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "Robe",
+      "Jaw",
+      "Gun"
+    ],
+    "poses": {
+      "idle": {},
+      "aim": {
+        "RightArm": [
+          -1.55,
+          0,
+          0
+        ],
+        "Jaw": [
+          0.35,
+          0,
+          0
+        ]
+      }
+    },
+    "file": "actors/flyleno_orig_frog/model.glb",
+    "thumb": "actors/flyleno_orig_frog/thumb.webp"
+  },
+  "flyleno_orig_clown": {
+    "label": "Clown",
+    "height_m": 2.5920000071525573,
+    "source_height_m": 2.5920000071525573,
+    "rigid": [
+      "Torso",
+      "Head",
+      "Robe",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "RightFoot",
+      "LeftFoot"
+    ],
+    "poses": {
+      "idle": {},
+      "wave": {
+        "RightArm": [
+          -1,
+          0,
+          -0.7
+        ],
+        "RightForeArm": [
+          -1.4,
+          0,
+          0
+        ],
+        "Head": [
+          0,
+          -0.24,
+          0.1
+        ]
+      }
+    },
+    "file": "actors/flyleno_orig_clown/model.glb",
+    "thumb": "actors/flyleno_orig_clown/thumb.webp"
+  },
+  "flyleno_orig_jonkler": {
+    "label": "Jonkler",
+    "height_m": 2.409655749320984,
+    "source_height_m": 2.409655749320984,
+    "rigid": [
+      "Torso",
+      "Head",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "Gun",
+      "RightLeg",
+      "RightKnee",
+      "RightFoot",
+      "LeftLeg",
+      "LeftKnee",
+      "LeftFoot"
+    ],
+    "poses": {
+      "idle": {},
+      "aim": {
+        "RightArm": [
+          -1.57,
+          0,
+          0
+        ],
+        "LeftArm": [
+          0,
+          0,
+          0.4
+        ]
+      }
+    },
+    "file": "actors/flyleno_orig_jonkler/model.glb",
+    "thumb": "actors/flyleno_orig_jonkler/thumb.webp"
+  },
+  "flyleno_orig_jonkler_bang": {
+    "label": "Jonkler (Bang)",
+    "height_m": 2.409655749320984,
+    "source_height_m": 2.409655749320984,
+    "rigid": [
+      "Torso",
+      "Head",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "Gun",
+      "Flag",
+      "RightLeg",
+      "RightKnee",
+      "RightFoot",
+      "LeftLeg",
+      "LeftKnee",
+      "LeftFoot"
+    ],
+    "poses": {
+      "idle": {},
+      "aim": {
+        "RightArm": [
+          -1.57,
+          0,
+          0
+        ],
+        "LeftArm": [
+          0,
+          0,
+          0.4
+        ]
+      }
+    },
+    "file": "actors/flyleno_orig_jonkler_bang/model.glb",
+    "thumb": "actors/flyleno_orig_jonkler_bang/thumb.webp"
+  },
+  "flyleno_orig_goose": {
+    "label": "Goose",
+    "height_m": 1.312386469937861,
+    "source_height_m": 1.312386469937861,
+    "rigid": [
+      "Torso",
+      "Neck",
+      "Tail",
+      "Head",
+      "RightWing",
+      "RightLeg",
+      "RightFoot",
+      "LeftWing",
+      "LeftLeg",
+      "LeftFoot"
+    ],
+    "poses": {
+      "idle": {},
+      "flap": {
+        "LeftWing": [
+          0,
+          0,
+          1
+        ],
+        "RightWing": [
+          0,
+          0,
+          -1
+        ],
+        "Neck": [
+          0.5,
+          0,
+          0
+        ]
+      }
+    },
+    "file": "actors/flyleno_orig_goose/model.glb",
+    "thumb": "actors/flyleno_orig_goose/thumb.webp"
+  },
+  "flyleno_orig_duende": {
+    "label": "Duende",
+    "height_m": 0.9269999756291508,
+    "source_height_m": 0.9269999756291508,
+    "rigid": [
+      "Torso",
+      "Head",
+      "RightArm",
+      "RightLeg",
+      "RightFoot",
+      "LeftArm",
+      "LeftLeg",
+      "LeftFoot"
+    ],
+    "poses": {
+      "idle": {},
+      "stride": {
+        "LeftArm": [
+          -0.7,
+          0,
+          0
+        ],
+        "RightLeg": [
+          -0.7,
+          0,
+          0
+        ],
+        "LeftLeg": [
+          0.5,
+          0,
+          0
+        ]
+      }
+    },
+    "file": "actors/flyleno_orig_duende/model.glb",
+    "thumb": "actors/flyleno_orig_duende/thumb.webp"
+  },
+  "flyleno_orig_glove_racket": {
+    "label": "Racket Glove",
+    "height_m": 0.8960000038146974,
+    "source_height_m": 0.8960000038146974,
+    "rigid": [
+      "Wrist",
+      "Tool",
+      "Finger1",
+      "Finger2",
+      "Finger3",
+      "Finger4",
+      "Thumb"
+    ],
+    "poses": {
+      "idle": {},
+      "strike": {
+        "Wrist": [
+          -1,
+          0,
+          0
+        ],
+        "Thumb": [
+          0,
+          0,
+          0.3
+        ]
+      }
+    },
+    "file": "actors/flyleno_orig_glove_racket/model.glb",
+    "thumb": "actors/flyleno_orig_glove_racket/thumb.webp"
+  },
+  "flyleno_orig_glove_swatter": {
+    "label": "Swatter Glove",
+    "height_m": 0.8960000038146974,
+    "source_height_m": 0.8960000038146974,
+    "rigid": [
+      "Wrist",
+      "Tool",
+      "Finger1",
+      "Finger2",
+      "Finger3",
+      "Finger4",
+      "Thumb"
+    ],
+    "poses": {
+      "idle": {},
+      "strike": {
+        "Wrist": [
+          -1,
+          0,
+          0
+        ],
+        "Thumb": [
+          0,
+          0,
+          0.3
+        ]
+      }
+    },
+    "file": "actors/flyleno_orig_glove_swatter/model.glb",
+    "thumb": "actors/flyleno_orig_glove_swatter/thumb.webp"
+  },
+  "flyleno_orig_spider_leno": {
+    "label": "Spider Leno",
+    "height_m": 1.2456499798401546,
+    "source_height_m": 1.2456499798401546,
+    "rigid": [
+      "Torso",
+      "Head",
+      "LeftLeg1",
+      "LeftLeg1Knee",
+      "LeftLeg2",
+      "LeftLeg2Knee",
+      "LeftLeg3",
+      "LeftLeg3Knee",
+      "LeftLeg4",
+      "LeftLeg4Knee",
+      "RightLeg1",
+      "RightLeg1Knee",
+      "RightLeg2",
+      "RightLeg2Knee",
+      "RightLeg3",
+      "RightLeg3Knee",
+      "RightLeg4",
+      "RightLeg4Knee"
+    ],
+    "poses": {
+      "idle": {},
+      "rear": {
+        "Head": [
+          -0.28,
+          0,
+          0
+        ],
+        "LeftLeg1": [
+          0,
+          0,
+          0.55
+        ],
+        "RightLeg1": [
+          0,
+          0,
+          -0.55
+        ]
+      }
+    },
+    "file": "actors/flyleno_orig_spider_leno/model.glb",
+    "thumb": "actors/flyleno_orig_spider_leno/thumb.webp"
+  },
+  "flyleno_orig_fly_leno": {
+    "label": "Fly Leno",
+    "height_m": 1.4110816980687524,
+    "source_height_m": 1.4110816980687524,
+    "rigid": [
+      "Torso",
+      "Head",
+      "Abdomen",
+      "RightWing",
+      "RightHaltere",
+      "LeftWing",
+      "LeftHaltere",
+      "RightAntenna",
+      "LeftAntenna",
+      "LeftLeg1",
+      "LeftLeg1Knee",
+      "LeftLeg1Foot",
+      "RightLeg1",
+      "RightLeg1Knee",
+      "RightLeg1Foot",
+      "LeftLeg2",
+      "LeftLeg2Knee",
+      "LeftLeg2Foot",
+      "RightLeg2",
+      "RightLeg2Knee",
+      "RightLeg2Foot",
+      "LeftLeg3",
+      "LeftLeg3Knee",
+      "LeftLeg3Foot",
+      "RightLeg3",
+      "RightLeg3Knee",
+      "RightLeg3Foot"
+    ],
+    "poses": {
+      "idle": {},
+      "flutter": {
+        "RightWing": [
+          0,
+          0,
+          -0.65
+        ],
+        "LeftWing": [
+          0,
+          0,
+          0.65
+        ]
+      }
+    },
+    "file": "actors/flyleno_orig_fly_leno/model.glb",
+    "thumb": "actors/flyleno_orig_fly_leno/thumb.webp"
+  }
+}

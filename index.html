@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>8TV /pose/ · Model Poser</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" href="./eight.svg" />
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="./eight.svg" width="44" alt="8" />TV <strong>/pose/</strong></div>
+      <span class="divider"></span
+      ><input id="name" aria-label="Scene name" value="Newsroom take 01" maxlength="60" />
+      <div class="grow"></div>
+      <button id="more" class="mobile-only" aria-label="Studio menu">•••</button>
+      <button id="new" title="New scene"><i data-i="FilePlus2"></i>New</button>
+      <button id="open"><i data-i="FolderOpen"></i>Open</button>
+      <button id="save"><i data-i="Save"></i>Save</button>
+      <button id="models"><i data-i="Box"></i>Export model</button>
+      <button id="export" class="primary"><i data-i="Download"></i>Export image</button>
+      <button id="help" title="Controls and shortcuts"><i data-i="CircleHelp"></i></button>
+    </header>
+    <main>
+      <aside id="left">
+        <h2><i data-i="Library"></i>Asset library<span id="total"></span></h2>
+        <nav id="categories"></nav>
+        <label class="search"
+          ><i data-i="Search"></i
+          ><input id="search" type="search" placeholder="Search characters" aria-label="Search library"
+        /></label>
+        <div id="assets"></div>
+        <h2><i data-i="Layers"></i>Scene<span id="count"></span></h2>
+        <div id="seasons"></div>
+        <div id="layers"></div>
+      </aside>
+      <section id="workspace">
+        <div class="tools">
+          <div id="modes"></div>
+          <span class="divider"></span>
+          <button id="undo" title="Undo (Ctrl+Z)"><i data-i="Undo2"></i></button
+          ><button id="redo" title="Redo (Ctrl+Y)"><i data-i="Redo2"></i></button>
+          <div class="grow"></div>
+          <button id="environment" title="Studio lighting and backdrop"><i data-i="Sun"></i></button>
+          <button id="grid" title="Floor grid"><i data-i="Grid3x3"></i></button>
+          <button id="focus" title="Frame selected (F)"><i data-i="Scan"></i></button>
+          <button id="clean" title="Hide helpers (H)"><i data-i="Eye"></i></button>
+          <button id="expand" title="Maximize viewport"><i data-i="Maximize"></i></button>
+        </div>
+        <div id="view">
+          <div class="viewname">
+            <i data-i="Video"></i
+            ><select id="views" aria-label="Saved camera angles"></select>
+          </div>
+          <div id="toast" role="status">Preparing the studio…</div>
+        </div>
+        <div class="camera">
+          <div id="shotControls">
+            <select id="perspective" aria-label="Camera perspective"></select
+            ><button
+              draggable="true"
+              id="addCamera"
+              title="New camera from view or drag to place"
+              aria-label="New camera"
+            >
+              +<i data-i="Camera"></i>
+            </button>
+          </div>
+          <button id="touchCamera" class="mobile-only" aria-pressed="false">Camera</button>
+          <button id="extend" class="mobile-only" aria-pressed="false">Multi</button>
+          <button id="actions" class="mobile-only">Actions</button>
+          <i data-i="Camera"></i><label for="fov">FOV</label
+          ><input type="range" id="fov" min="10" max="170" /><output id="degrees"></output>
+          <div class="grow"></div>
+          <button id="work" title="Toggle work and shot camera (V)">Shot camera</button
+          ><button id="resetcam" title="Reset view"><i data-i="RotateCcw"></i>Reset view</button>
+        </div>
+        <details id="timeline"></details>
+      </section>
+      <aside id="right">
+        <h2><i data-i="SlidersHorizontal"></i>Inspector</h2>
+        <div id="subject"></div>
+        <div id="inspector"></div>
+      </aside>
+    </main>
+    <nav class="mobile-only" id="dock" aria-label="Studio panels">
+      <button data-panel="view">View</button><button data-panel="library">Library</button>
+      <button data-panel="scene">Scene</button><button data-panel="edit">Edit</button>
+      <button data-panel="keys">Timeline</button>
+    </nav>
+    <footer>
+      <b id="state">Local workspace</b><span class="grow"></span
+      ><span>WASD + Z/X to fly · Drag to look · Alt-drag to orbit</span>·<span>Right-drag to pan</span
+      >·<span>Scroll to zoom</span><span class="grow"></span><span id="size"></span>
+    </footer>
+    <dialog id="modal"></dialog>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

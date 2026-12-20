@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>8TV /pose/ · Model Poser</title>
+    <link rel="icon" href="./assets/eight-B6T0Rtef.svg" />
+    <script type="module" crossorigin src="./assets/index-C4hIJn7H.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three.core-CDvpfar3.js">
+    <link rel="modulepreload" crossorigin href="./assets/SkeletonUtils-CHxfGqZJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-R788qrqa.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-OeloG7zs.css">
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2044'%3e%3cdefs%3e%3clinearGradient%20id='ribbon'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%2383c64c'/%3e%3cstop%20offset='1'%20stop-color='%23218645'/%3e%3c/linearGradient%3e%3c/defs%3e%3cg%20fill='none'%20stroke-linecap='round'%20stroke-linejoin='round'%3e%3cpath%20d='M32%2022C41%2010%2044%207%2050%209C63%2012%2063%2032%2050%2035C37%2039%2027%205%2014%209C1%2012%201%2032%2014%2035C20%2037%2024%2032%2032%2022Z'%20stroke='%23155e35'%20stroke-width='10'/%3e%3cpath%20d='M32%2022C41%2010%2044%207%2050%209C63%2012%2063%2032%2050%2035C37%2039%2027%205%2014%209C1%2012%201%2032%2014%2035C20%2037%2024%2032%2032%2022Z'%20stroke='url(%23ribbon)'%20stroke-width='7'/%3e%3cpath%20d='M24%2013L40%2031'%20stroke='%23155e35'%20stroke-width='10'%20stroke-linecap='butt'/%3e%3cpath%20d='M23%2012L41%2032'%20stroke='%2355a848'%20stroke-width='7'/%3e%3c/g%3e%3c/svg%3e" width="44" alt="8" />TV <strong>/pose/</strong></div>
+      <span class="divider"></span
+      ><input id="name" aria-label="Scene name" value="Newsroom take 01" maxlength="60" />
+      <div class="grow"></div>
+      <button id="more" class="mobile-only" aria-label="Studio menu">•••</button>
+      <button id="new" title="New scene"><i data-i="FilePlus2"></i>New</button>
+      <button id="open"><i data-i="FolderOpen"></i>Open</button>
+      <button id="save"><i data-i="Save"></i>Save</button>
+      <button id="models"><i data-i="Box"></i>Export model</button>
+      <button id="export" class="primary"><i data-i="Download"></i>Export image</button>
+      <button id="help" title="Controls and shortcuts"><i data-i="CircleHelp"></i></button>
+    </header>
+    <main>
+      <aside id="left">
+        <h2><i data-i="Library"></i>Asset library<span id="total"></span></h2>
+        <nav id="categories"></nav>
+        <label class="search"
+          ><i data-i="Search"></i
+          ><input id="search" type="search" placeholder="Search characters" aria-label="Search library"
+        /></label>
+        <div id="assets"></div>
+        <h2><i data-i="Layers"></i>Scene<span id="count"></span></h2>
+        <div id="seasons"></div>
+        <div id="layers"></div>
+      </aside>
+      <section id="workspace">
+        <div class="tools">
+          <div id="modes"></div>
+          <span class="divider"></span>
+          <button id="undo" title="Undo (Ctrl+Z)"><i data-i="Undo2"></i></button
+          ><button id="redo" title="Redo (Ctrl+Y)"><i data-i="Redo2"></i></button>
+          <div class="grow"></div>
+          <button id="environment" title="Studio lighting and backdrop"><i data-i="Sun"></i></button>
+          <button id="grid" title="Floor grid"><i data-i="Grid3x3"></i></button>
+          <button id="focus" title="Frame selected (F)"><i data-i="Scan"></i></button>
+          <button id="clean" title="Hide helpers (H)"><i data-i="Eye"></i></button>
+          <button id="expand" title="Maximize viewport"><i data-i="Maximize"></i></button>
+        </div>
+        <div id="view">
+          <div class="viewname">
+            <i data-i="Video"></i
+            ><select id="views" aria-label="Saved camera angles"></select>
+          </div>
+          <div id="toast" role="status">Preparing the studio…</div>
+        </div>
+        <div class="camera">
+          <div id="shotControls">
+            <select id="perspective" aria-label="Camera perspective"></select
+            ><button
+              draggable="true"
+              id="addCamera"
+              title="New camera from view or drag to place"
+              aria-label="New camera"
+            >
+              +<i data-i="Camera"></i>
+            </button>
+          </div>
+          <button id="touchCamera" class="mobile-only" aria-pressed="false">Camera</button>
+          <button id="extend" class="mobile-only" aria-pressed="false">Multi</button>
+          <button id="actions" class="mobile-only">Actions</button>
+          <i data-i="Camera"></i><label for="fov">FOV</label
+          ><input type="range" id="fov" min="10" max="170" /><output id="degrees"></output>
+          <div class="grow"></div>
+          <button id="work" title="Toggle work and shot camera (V)">Shot camera</button
+          ><button id="resetcam" title="Reset view"><i data-i="RotateCcw"></i>Reset view</button>
+        </div>
+        <details id="timeline"></details>
+      </section>
+      <aside id="right">
+        <h2><i data-i="SlidersHorizontal"></i>Inspector</h2>
+        <div id="subject"></div>
+        <div id="inspector"></div>
+      </aside>
+    </main>
+    <nav class="mobile-only" id="dock" aria-label="Studio panels">
+      <button data-panel="view">View</button><button data-panel="library">Library</button>
+      <button data-panel="scene">Scene</button><button data-panel="edit">Edit</button>
+      <button data-panel="keys">Timeline</button>
+    </nav>
+    <footer>
+      <b id="state">Local workspace</b><span class="grow"></span
+      ><span>WASD + Z/X to fly · Drag to look · Alt-drag to orbit</span>·<span>Right-drag to pan</span
+      >·<span>Scroll to zoom</span><span class="grow"></span><span id="size"></span>
+    </footer>
+    <dialog id="modal"></dialog>
+  </body>
+</html>

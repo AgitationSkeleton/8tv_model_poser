@@ -1,0 +1,27 @@
+{
+  "name": "8tv_model_poser",
+  "version": "1.0.0",
+  "description": "8TV browser posing studio",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base=./ --outDir docs",
+    "preview": "vite preview --outDir docs",
+    "verify": "node verify.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "gifenc": "^1.0.3",
+    "lucide": "^1.94.0",
+    "mediabunny": "^1.66.8",
+    "playwright": "^1.66.1",
+    "three": "^0.187.0",
+    "vite": "^8.4.4"
+  },
+  "private": true,
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}
