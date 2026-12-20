@@ -61,16 +61,6 @@ On phones and tablets, switch panels with the bottom tabs. Drag to orbit, pinch 
 - **Export model** saves a set, character, prop or visible scene as GLB, glTF, OBJ or STL. Pick the current pose or reference pose. Use GLB for a single file with materials and textures.
 - **Sessions** stay in this browser profile at the same site address. The editor uses IndexedDB with a browser storage fallback. It keeps five recent autosaves. Clearing site data or ending a private session can erase saves. Exported images and videos are finished renders and cannot restore an editable scene.
 
-## Additional cast
-
-**Fly Leno** appears below the original Cast roster. Select a joint in Pose to rotate, move or stretch it. Hands carry their accessories, and insect legs bend through linked segments. Older scenes move these characters out of Props automatically.
-
-**Kybo Rin** is in Cast. Choose Standby or Brandish under Pose, then adjust the torso, robe, head, arms and saber. Toggle the blade under Look. The saber follows the right arm and its ignition can be keyed.
-
-**The Great Nimpini** has 17 pose controls. Choose Rest, Walk or Dig and scrub the slider for a single pose. **Insert clip at playhead** writes one cycle at the timeline frame rate, replacing Nimpini’s bone keys over that interval. Use **Look → Cardboard cutout** for the original camera-facing sprite. Older sprite scenes open in cutout mode.
-
-**Syobon** is in Cast. Headwear uses the pillow’s crown socket. Existing Santa pillow scenes use the Santa hat.
-
 **Maxwell** is a static character. [Maxwell the cat (Dingus)](https://sketchfab.com/3d-models/maxwell-the-cat-dingus-2ca7f3c1957847d6a145fc35de9046b0) by bean (alwayshasbean), CC Attribution. The local Voices of the Void conversion uses a scaled and retextured mesh. Please retain the credit when sharing work.
 
 The two game-derived GLBs are local imports. Select Maxwell in Cast to choose a self-contained static GLB. For Nimpini, select his cutout and click **Load Nimpini GLB** to choose the compatible 17-joint rig. Files stay in your browser. Storage restrictions or clearing site data may require importing them again.
