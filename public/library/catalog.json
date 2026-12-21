@@ -4028,20 +4028,6 @@
     "cap_santa_trim": {
       "file": "props/cap_santa_trim.glb",
       "thumb": "props/cap_santa_trim.webp",
-      "fits": {
-        "vio": {
-          "scale": 2.1,
-          "sink": 0.14
-        },
-        "shadow": {
-          "scale": 2.1,
-          "sink": 0.14
-        },
-        "inky": {
-          "scale": 2.3,
-          "sink": 0.12
-        }
-      },
       "hat": true
     },
     "case_mod_wip": {

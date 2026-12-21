@@ -67,6 +67,7 @@ import {
   rotate,
   pose,
   headwear,
+  canWear,
   prepareRig,
   fit,
 } from './models.js'
@@ -1106,7 +1107,7 @@ function library() {
       .join(''),
   )
   const query = $('search').value.toLowerCase().trim()
-  const names = Object.keys(catalog[category])
+  const names = Object.keys(catalog[category]).filter((key) => key !== 'cap_santa_trim' && key !== 'rattatewi')
   if (category === 'actors')
     names.sort(
       (a, b) =>
@@ -2098,31 +2099,6 @@ function specialLook(it) {
   const id = it.settings.key
   if (id === 'maxwell') return el('p', credit, $('inspector'))
   heading('The Great Nimpini')
-  if (it.card === it.object) {
-    el(
-      'p',
-      'Using the cardboard cutout. Load a local rig to pose or animate it. The file stays in this browser.',
-      $('inspector'),
-    )
-    button(row(), 'Load Nimpini GLB', async () => {
-      try {
-        if (!(await chooseModel(it.info, id))) return
-        await run(async () => {
-          const spec = serialize(it),
-            slot = items.indexOf(it)
-          spec.settings.cardboard = false
-          const next = await spawn(spec)
-          items.pop()
-          dropItem(it)
-          items.splice(slot, 0, next)
-          select(next)
-        })
-      } catch (e) {
-        toast(e.message)
-      }
-    })
-    return
-  }
   const label = el('label', 'Cardboard cutout', row())
   const toggle = el('input', '', label)
   toggle.type = 'checkbox'
@@ -2334,7 +2310,7 @@ function looks(it) {
   }
   heading('Headwear')
   pick(
-    ['none', ...Object.keys(catalog.props).filter((k) => catalog.props[k].hat)],
+    ['none', ...Object.keys(catalog.props).filter((k) => catalog.props[k].hat && canWear(s.key, k))],
     s.hat || 'none',
     (v) =>
       run(async () => {

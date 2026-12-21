@@ -311,7 +311,6 @@ const crowns = {
 // Opening diameters from the source meshes, plus depth of the band below
 // the crown as a fraction of head width. Decorative hats sit above the band.
 const bindings = {
-  cap_santa_trim: [0.206, 0.206, 0.3, 0],
   cap_patient: [0.27, 0.3024, 0.385, -9],
   leprechaun_hat: [0.194, 0.194, 0.29, 0],
   pilgrim_hat: [0.194, 0.194, 0.29, 0],
@@ -353,9 +352,18 @@ export function prepareRig(item) {
   item.root.updateMatrixWorld(true)
   item.head = head
   item.headInverse = head.matrixWorld.clone().invert().multiply(item.root.matrixWorld)
+  // The Link trim is authored in the unposed Body mesh's coordinates.
+  if (item.settings.key === 'vio') {
+    const body = item.object.getObjectByName('Body')
+    item.capMount = head.matrixWorld.clone().invert().multiply(body.matrixWorld)
+  }
+}
+export function canWear(key, hat) {
+  return hat !== 'cap_santa_trim' || key === 'vio'
 }
 export async function headwear(item, props) {
   const s = item.settings
+  if (!canWear(s.key, s.hat)) s.hat = ''
   const id = (item.hatToken = Symbol())
   if (item.hat) {
     disposeTree(item.hat)
@@ -383,7 +391,7 @@ export async function headwear(item, props) {
   align.add(hat)
   const mount = (item.hat = new T.Group())
   mount.matrixAutoUpdate = false
-  mount.matrix.copy(item.headInverse)
+  mount.matrix.copy(s.hat === 'cap_santa_trim' ? item.capMount : item.headInverse)
   item.pivot = new T.Group()
   mount.add(item.pivot)
   item.pivot.add(align)
@@ -394,10 +402,10 @@ export function fit(item) {
   if (!item.hat) return
   const s = item.settings
   const [dx, dy, dz, k, tilt, turn = 0, roll = 0] = s.fit
-  if (s.key === 'syobon') {
+  if (s.key === 'syobon' || s.hat === 'cap_santa_trim') {
     item.pivot.position.set(dx, dy, dz)
     item.pivot.rotation.set(...[tilt, turn, roll].map(T.MathUtils.degToRad), 'YXZ')
-    item.pivot.scale.setScalar(1.15 * k)
+    item.pivot.scale.setScalar((s.key === 'syobon' ? 1.15 : 1) * k)
     item.root.updateMatrixWorld(true)
     return
   }

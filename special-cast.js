@@ -1,5 +1,4 @@
-import * as T from 'three'
-import { model } from './models.js'
+import { canWear } from './models.js'
 
 const cacheName = 'poser-local-cast-v1'
 const cacheKey = (id) => new URL('./local-cast/' + id + '.glb', location.href).href
@@ -22,8 +21,11 @@ export async function setupCast(catalog) {
   delete props.syobon_pillow_santa
   actors.maxwell = { ...basics, static: true, thumb: 'actors/maxwell/thumb.webp' }
   const n = actors.nimpini
-  actors.nimpini = { ...basics, ...n, height_m: 1.4, source_height_m: 1.3 }
-  for (const id of ['nimpini', 'maxwell']) {
+  actors.nimpini = {
+    ...basics, ...n, height_m: 1.4, source_height_m: 1.3,
+    file: 'actors/nimpini/model.glb', thumb: 'actors/nimpini/thumb.webp',
+  }
+  for (const id of ['maxwell']) {
     if (window.caches) {
       try {
         const hit = await (await caches.open(cacheName)).match(cacheKey(id))
@@ -53,16 +55,8 @@ export async function chooseModel(info, id) {
   )
   if ([...data.buffers, ...(data.images || [])].some((x) => x.uri))
     throw Error('Choose a self-contained GLB.')
-  if (
-    id === 'nimpini' &&
-    (!['rest', 'walk', 'dig'].every((name) => data.animations?.some((c) => c.name === name)) ||
-      data.skins?.[0]?.joints.length !== 17)
-  )
-    throw Error('Select the 17-joint Nimpini GLB with rest, walk and dig.')
   if (id === 'maxwell' && data.skins?.length) throw Error('Choose the static Maxwell model.')
   const url = URL.createObjectURL(file)
-  const obj = await model(url)
-  if (id === 'nimpini' && !obj.getObjectByName('limb14')) throw Error('Missing Nimpini head joint.')
   info.file = url
   try {
     await (await caches.open(cacheName)).put(cacheKey(id), new Response(file))
@@ -73,6 +67,7 @@ export async function chooseModel(info, id) {
 }
 export function migrate(data) {
   const convert = (s) => {
+    if (!canWear(s.key, s.hat)) s.hat = ''
     if (s.key === 'flyleno_orig_crowd') s.key = 'flyleno_orig_audience'
     if (s.group === 'props' && flyLabels[s.key]) {
       s.group = 'actors'
@@ -111,77 +106,6 @@ const names = [
 export function dress(it) {
   const obj = it.object
   for (const b of it.bones) b.userData.control = names[Number(b.name.slice(4))]
-  let seed = 77
-  const random = (n) => {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
-    return Math.floor((seed / 4294967296) * n)
-  }
-  function texture(original) {
-    const canvas = document.createElement('canvas')
-    const w = (canvas.width = original?.image.width || 32),
-      h = (canvas.height = original?.image.height || 32)
-    const ctx = canvas.getContext('2d')
-    if (original) {
-      ctx.drawImage(original.image, 0, 0)
-      const pixels = ctx.getImageData(0, 0, w, h),
-        a = pixels.data
-      let r = 0,
-        g = 0,
-        b = 0,
-        bright = 0
-      for (let i = 0; i < a.length; i += 4) {
-        r += a[i]
-        g += a[i + 1]
-        b += a[i + 2]
-        if (a[i] + a[i + 1] + a[i + 2] > 574) bright++
-      }
-      if (!(r > g && g >= b && r - b > 15 * w * h && r < 153 * w * h && bright < 0.04 * w * h))
-        return original
-      for (let i = 0; i < a.length; i += 4) {
-        const l = 115 + ((a[i] + a[i + 1] + a[i + 2]) * 1.6) / 3
-        a[i] = 0.16 * l
-        a[i + 1] = 0.26 * l
-        a[i + 2] = 0.85 * l
-      }
-      ctx.putImageData(pixels, 0, 0)
-    } else {
-      ctx.fillStyle = '#2438c7'
-      ctx.fillRect(0, 0, w, h)
-    }
-    ctx.fillStyle = '#ffdb4d'
-    for (let i = 0; i < (w * h) / 48; i++) {
-      const x = random(w),
-        y = random(h)
-      ctx.fillRect(x, y, 1, 1)
-      if (!original) {
-        ctx.fillRect(x - 1, y, 3, 1)
-        ctx.fillRect(x, y - 1, 1, 3)
-      }
-    }
-    const tex = original ? original.clone() : new T.CanvasTexture(canvas)
-    tex.source = new T.TextureSource(canvas)
-    tex.colorSpace = T.SRGBColorSpace
-    tex.magFilter = T.NearestFilter
-    tex.userData.owned = true
-    tex.needsUpdate = true
-    return tex
-  }
-  obj.traverse((n) => {
-    if (n.material?.map) n.material.map = texture(n.material.map)
-  })
-  const head = obj.getObjectByName('limb14')
-  obj.updateMatrixWorld(true)
-  const hat = new T.Group()
-  hat.name = 'Wizard hat'
-  hat.position.copy(head.getWorldPosition(new T.Vector3()))
-  hat.position.y += 0.08
-  const mat = new T.MeshStandardMaterial({ map: texture() })
-  const cone = new T.Mesh(new T.ConeGeometry(0.16, 0.46, 8), mat)
-  cone.position.y = 0.23
-  cone.rotation.x = -Math.PI / 18
-  hat.add(cone, new T.Mesh(new T.CylinderGeometry(0.25, 0.25, 0.025, 10), mat))
-  head.attach(hat)
-  it.wizardHat = hat
   it.clips = obj.animations.map((clip) => ({
     name: clip.name,
     duration: clip.duration,

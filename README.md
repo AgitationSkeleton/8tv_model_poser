@@ -1,4 +1,4 @@
-﻿# 8TV Model Poser
+# 8TV Model Poser
 
 Build a shot with the cast and sets of **8TV News** and **Fly Leno**. Pose characters, dress the set, cut between cameras and export a still or a short animation. The editor runs in your browser using WebGL 2.
 
@@ -8,7 +8,7 @@ Build a shot with the cast and sets of **8TV News** and **Fly Leno**. Pose chara
 
 1. **Pick a set.** Open **Maps** and click a thumbnail. Choose **Empty studio** for a cutout. Use the menu in the upper left of the viewport to try the set's camera angles. Seasonal decorations are optional.
 2. **Cast the scene.** Drag a character or prop onto the floor or a tabletop. Click a scene row to select an object when it's behind another one. Use **Move**, **Rotate** or **Scale** to adjust it.
-3. **Choose a look.** Open **Look** to change expressions, colors and headwear. Options depend on the character. For example, select Anon to switch between red and green.
+3. **Choose a look.** Open **Look** to change expressions, colors and headwear. Options depend on the character. Santa cap trim + pom-pom fits Vio, Green, Blue, Red and all Shadow looks. For example, select Anon to switch between red and green.
 4. **Pose the character.** Press **B**, pick a preset and click a yellow joint. Drag the colored rings to rotate it. Use the inspector for exact axis values or to change a limb's length. Press **H** to hide guides.
 5. **Save the scene.** Give your take a name and press **Ctrl+S**. Use **Open** to return to a named scene or a recent autosave.
 
@@ -63,7 +63,7 @@ On phones and tablets, switch panels with the bottom tabs. Drag to orbit, pinch 
 
 **Maxwell** is a static character. [Maxwell the cat (Dingus)](https://sketchfab.com/3d-models/maxwell-the-cat-dingus-2ca7f3c1957847d6a145fc35de9046b0) by bean (alwayshasbean), CC Attribution. The local Voices of the Void conversion uses a scaled and retextured mesh. Please retain the credit when sharing work.
 
-The two game-derived GLBs are local imports. Select Maxwell in Cast to choose a self-contained static GLB. For Nimpini, select his cutout and click **Load Nimpini GLB** to choose the compatible 17-joint rig. Files stay in your browser. Storage restrictions or clearing site data may require importing them again.
+Select Maxwell in Cast to choose a self-contained static GLB. It stays in this browser. The Great Nimpini opens as a bundled 17-joint wizard with Rest, Walk and Dig clips. Use Look → Cardboard cutout to switch to the original sprite.
 
 ## Run locally
 
@@ -79,7 +79,7 @@ Open the local URL printed by Vite. For editing, use `npm run dev`. The producti
 
 ## How it works
 
-Three.js renders the scene. The library contains 35 cast entries, 27 sets and 135 props. Some cast entries switch rigs when you change colors. Nimpini also supports a camera-facing sprite. Models and textures load as needed. The timeline samples scene keys for playback and export. Rendering, encoding and saving happen on your device.
+Three.js renders the scene. The library contains 34 listed cast entries, 27 sets and 134 listed props. Some cast entries switch rigs when you change colors. Nimpini also supports a camera-facing sprite. Models and textures load as needed. The timeline samples scene keys for playback and export. Rendering, encoding and saving happen on your device.
 
 The included art comes from 8TV News and Fly Leno. Browser assets are downloadable. This repository grants no blanket license to redistribute the artwork. See [dependency notices](public/licenses/) for the bundled libraries. The [asset inventory](assets.sha256) records the SHA-256 digest of each library file. Run `npm run verify` after building to compare the library and the Pages copy against it.
 
