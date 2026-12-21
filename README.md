@@ -61,9 +61,9 @@ On phones and tablets, switch panels with the bottom tabs. Drag to orbit, pinch 
 - **Export model** saves a set, character, prop or visible scene as GLB, glTF, OBJ or STL. Pick the current pose or reference pose. Use GLB for a single file with materials and textures.
 - **Sessions** stay in this browser profile at the same site address. The editor uses IndexedDB with a browser storage fallback. It keeps five recent autosaves. Clearing site data or ending a private session can erase saves. Exported images and videos are finished renders and cannot restore an editable scene.
 
-**Maxwell** is a static character. [Maxwell the cat (Dingus)](https://sketchfab.com/3d-models/maxwell-the-cat-dingus-2ca7f3c1957847d6a145fc35de9046b0) by bean (alwayshasbean), CC Attribution. The local Voices of the Void conversion uses a scaled and retextured mesh. Please retain the credit when sharing work.
+**Maxwell** is bundled as a static character. Click or drag him into the scene. [Maxwell the cat (Dingus)](https://sketchfab.com/3d-models/maxwell-the-cat-dingus-2ca7f3c1957847d6a145fc35de9046b0) by bean (alwayshasbean), CC Attribution. The bundled Voices of the Void conversion uses a scaled and retextured mesh. Please retain the credit when sharing work.
 
-Select Maxwell in Cast to choose a self-contained static GLB. It stays in this browser. The Great Nimpini opens as a bundled 17-joint wizard with Rest, Walk and Dig clips. Use Look → Cardboard cutout to switch to the original sprite.
+The Great Nimpini opens as a bundled 17-joint wizard with Rest, Walk and Dig clips. Use Look → Cardboard cutout to switch to the original sprite.
 
 ## Run locally
 

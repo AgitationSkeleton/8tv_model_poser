@@ -1,7 +1,5 @@
 import { canWear } from './models.js'
 
-const cacheName = 'poser-local-cast-v1'
-const cacheKey = (id) => new URL('./local-cast/' + id + '.glb', location.href).href
 export const credit =
   '<a href="https://sketchfab.com/3d-models/maxwell-the-cat-dingus-2ca7f3c1957847d6a145fc35de9046b0" target="_blank" rel="noopener noreferrer">Maxwell the cat (Dingus)</a> by bean (alwayshasbean) · CC Attribution · VotV conversion, rescaled.'
 export const flyLabels = {}
@@ -19,51 +17,15 @@ export async function setupCast(catalog) {
   actors.syobon = { ...basics, ...pillow, height_m: 0.29, source_height_m: 0.29, static: true }
   delete props.syobon_pillow
   delete props.syobon_pillow_santa
-  actors.maxwell = { ...basics, static: true, thumb: 'actors/maxwell/thumb.webp' }
+  actors.maxwell = {
+    ...basics, static: true,
+    file: 'actors/maxwell/model.glb', thumb: 'actors/maxwell/thumb.webp',
+  }
   const n = actors.nimpini
   actors.nimpini = {
     ...basics, ...n, height_m: 1.4, source_height_m: 1.3,
     file: 'actors/nimpini/model.glb', thumb: 'actors/nimpini/thumb.webp',
   }
-  for (const id of ['maxwell']) {
-    if (window.caches) {
-      try {
-        const hit = await (await caches.open(cacheName)).match(cacheKey(id))
-        if (hit) actors[id].file = URL.createObjectURL(await hit.blob())
-      } catch {
-        /* A restricted browser may have no persistent storage. */
-      }
-    }
-  }
-}
-export async function chooseModel(info, id) {
-  const input = document.createElement('input')
-  input.type = 'file'
-  input.accept = '.glb'
-  const file = await new Promise((resolve) => {
-    input.onchange = () => resolve(input.files[0])
-    input.oncancel = () => resolve()
-    input.click()
-  })
-  if (!file) return false
-  if (file.size > 16000000) throw Error('Choose a GLB under 16 MB.')
-  const bytes = await file.arrayBuffer()
-  const header = new DataView(bytes)
-  if (header.getUint32(0, true) !== 0x46546c67) throw Error('Choose a binary glTF model.')
-  const data = JSON.parse(
-    new TextDecoder().decode(new Uint8Array(bytes, 20, header.getUint32(12, true))),
-  )
-  if ([...data.buffers, ...(data.images || [])].some((x) => x.uri))
-    throw Error('Choose a self-contained GLB.')
-  if (id === 'maxwell' && data.skins?.length) throw Error('Choose the static Maxwell model.')
-  const url = URL.createObjectURL(file)
-  info.file = url
-  try {
-    await (await caches.open(cacheName)).put(cacheKey(id), new Response(file))
-  } catch {
-    /* Session-only import. */
-  }
-  return true
 }
 export function migrate(data) {
   const convert = (s) => {

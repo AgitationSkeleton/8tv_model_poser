@@ -1,7 +1,6 @@
 import {
   flyLabels,
   setupCast,
-  chooseModel,
   dress,
   applyClip,
   syncCard,
@@ -541,7 +540,7 @@ async function make(group, id, settings = {}) {
     item.object = item.card = await billboard({ ...info, height_m: 1.55 })
     root.add(item.object)
   } else {
-    if (!info.file) throw Error('Load the local model for ' + title(id) + ' before opening this scene.')
+    if (!info.file) throw Error('Missing model for ' + title(id))
     const obj = await model(info.file)
     item.object = obj
     root.add(obj)
@@ -1027,23 +1026,6 @@ function locationAt(x, y, onSurface) {
   return p && p.distanceTo(orbit.target) < 15 ? p : orbit.target.clone().setY(0)
 }
 async function insert(group, id, where) {
-  if (id === 'maxwell' && !catalog.actors.maxwell.file) {
-    dialog(
-      'Maxwell',
-      credit +
-        '<p>Choose your local Maxwell GLB. It stays in this browser.</p><button id="loadCat">Load Maxwell GLB</button>',
-    )
-    click('loadCat', async () => {
-      try {
-        if (!(await chooseModel(catalog.actors.maxwell, 'maxwell'))) return
-        modal.close()
-        await insert(group, id, where)
-      } catch (e) {
-        toast(e.message)
-      }
-    })
-    return
-  }
   await run(async () => {
     if (group === 'maps') {
       await setMap(id)
