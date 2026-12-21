@@ -20,7 +20,7 @@ export async function setupCast(catalog) {
   actors.syobon = { ...basics, ...pillow, height_m: 0.29, source_height_m: 0.29, static: true }
   delete props.syobon_pillow
   delete props.syobon_pillow_santa
-  actors.maxwell = { ...basics, static: true, symbol: 'Cat' }
+  actors.maxwell = { ...basics, static: true, thumb: 'actors/maxwell/thumb.webp' }
   const n = actors.nimpini
   actors.nimpini = { ...basics, ...n, height_m: 1.4, source_height_m: 1.3 }
   for (const id of ['nimpini', 'maxwell']) {
