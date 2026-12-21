@@ -55,6 +55,7 @@ export function movieDialog({
   sample,
   dialog,
   renderer,
+  draw,
   scene,
   camera,
   guides,
@@ -139,7 +140,7 @@ export function movieDialog({
         }
         camera.aspect = width / height
         camera.updateProjectionMatrix()
-        renderer.render(scene, camera)
+        draw()
         ctx.drawImage(renderer.domElement, 0, 0)
         await writer.add(i)
         $('progress').value = i + 1

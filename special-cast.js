@@ -29,6 +29,12 @@ export async function setupCast(catalog) {
 }
 export function migrate(data) {
   const convert = (s) => {
+    if (s.key === 'merc_blu' || (s.key === 'jasongrant' && s.look === 'merc_blu')) {
+      if (s.key === 'merc_blu') s.label = 'Jason Grant'
+      s.key = 'jasongrant'
+      s.look = 'blue'
+    }
+    if (s.key === 'jasongrant' && s.look === 'red') s.look = 'original'
     if (!canWear(s.key, s.hat)) s.hat = ''
     if (s.key === 'flyleno_orig_crowd') s.key = 'flyleno_orig_audience'
     if (s.group === 'props' && flyLabels[s.key]) {

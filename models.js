@@ -95,6 +95,20 @@ function assign(mesh, tex) {
   mesh.material.color.set(0xffffff)
   mesh.material.needsUpdate = true
 }
+// Keep the embedded maps for the regular Link looks and for switching back.
+const originalGloves = new WeakMap()
+async function gloves(item,look,token) {
+  const [shell,seams] = await Promise.all([look.mittens,look.seams].map(path=>path?texture(path):null))
+  if(item.token!==token)return
+  item.object.traverse(o=>{
+    if(!o.isMesh)return
+    const mat=o.material
+    if(!['vio mitten shell','vio painted finger seams'].includes(mat.name))return
+    if(!originalGloves.has(mat))originalGloves.set(mat,mat.map)
+    const map=(mat.name==='vio mitten shell'?shell:seams)||originalGloves.get(mat)
+    if(mat.map!==map)assign(o,map)
+  })
+}
 export async function appearance(item) {
   const { info, object, settings: s } = item
   if (s.key === 'kybo_rin') {
@@ -109,6 +123,10 @@ export async function appearance(item) {
   }
   const token = (item.token = Symbol())
   const look = info.looks[s.look] || info.looks.original
+  if(s.key==='vio'){
+    await gloves(item,look,token)
+    if(item.token!==token)return
+  }
   const preset = { ...info.presets[s.face], ...s.cells }
   const masks = []
   for (const [name, p] of Object.entries(info.panels)) {
@@ -135,7 +153,7 @@ export async function appearance(item) {
       polygonOffsetUnits: -2,
     })
     mesh.renderOrder = name.includes('brow') ? 4 : 3
-    if (p.retouch) masks.push(p.retouch)
+    if (p.retouch && s.look !== 'shadow_black_red_eyes') masks.push(p.retouch)
   }
   if (s.key === 'fcr' || s.key === 'rob') {
     object.traverse((o) => {
@@ -147,7 +165,9 @@ export async function appearance(item) {
       assign(o, tex)
     })
   }
+  // R.O.B.'s lens plane is named Body. Its atlas must not be replaced by a body texture.
   const mesh = object.getObjectByName(info.body_node || 'Body')
+  if(s.key==='rob' && /expression atlas/i.test(mesh?.material?.name))return
   if (!mesh?.isMesh || !look.body_color) return
   if (!s.hair && !s.shirt && (!masks.length || !look.body_clean)) {
     const tex = await texture(look.body_color)

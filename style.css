@@ -1235,3 +1235,53 @@ body.compact {
   background: #ccd5f1;
   border-color: #526499;
 }
+
+#filters { margin-top: 0;
+  position: absolute;
+  z-index: 3;
+  top: 12px;
+  right: 12px;
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  border-radius: 5px;
+}
+#filters summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  color: white;
+  background: #141928d9;
+  padding: 0 10px;
+  min-height: 33px;
+  max-width: 40vw;
+  margin-left: auto;
+  width: fit-content;
+  border-radius: 4px;
+  font-size: 12px;
+}
+#filters summary::-webkit-details-marker {display:none}
+#filters summary::after {content:'▾'}
+#filterLabel {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#filters.enabled summary {background:var(--green)}
+#filters[open] summary {background:var(--link)}
+.filterPanel {
+  display: grid;
+  gap: 6px;
+  width: 225px;
+  max-width: 100%;
+  margin-top: 4px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 5px;
+  padding: 12px;
+}
+.filterPanel label {font-weight:bold; margin-top:3px}
+.filterPanel div {display:flex; align-items:center; justify-content:space-between; gap:8px}
+.filterPanel input {flex:1; min-height:24px; margin:0; accent-color:var(--link)}
+.filterPanel output {font-variant-numeric: tabular-nums}
+.filterPanel small {color:var(--link);margin:0}
+.compact #filters { margin-top: 0;top:4px;right:5px;max-height:calc(100% - 8px)}
+.compact #filters summary {min-height:34px}
+.compact .viewname select {max-width:39vw}

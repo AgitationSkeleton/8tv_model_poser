@@ -1,3 +1,4 @@
+import { createFilters } from './filters.js'
 import {
   flyLabels,
   setupCast,
@@ -122,7 +123,6 @@ const title = (k) =>
     cap_santa_trim: 'Santa cap trim + pom-pom',
     jasongrant: 'Jason Grant',
     anon_red: 'Anon',
-    merc_blu: 'Merc Blu',
     rob: 'R.O.B.',
     fcr: 'F.C.R.',
     gb: 'G.B.',
@@ -170,7 +170,7 @@ catalog.lights = {
 }
 // Keep old file IDs readable in v1 browser saves. Alternate rigs share one cast entry.
 const variants = {
-  merc_blu: ['jasongrant', 'merc_blu'],
+  merc_blu: ['jasongrant', 'blue'],
   fcr: ['rob', 'fcr'],
   anon_green: ['anon_red', 'green'],
 }
@@ -179,8 +179,10 @@ delete catalog.actors.jasongrant.looks.red
 const variantInfo = {}
 for (const [legacy, [base, look]] of Object.entries(variants)) {
   const parent = catalog.actors[base]
-  variantInfo[legacy] = catalog.actors[legacy]
-  parent.looks[look] = { rig: legacy }
+  if (!parent.looks[look]) {
+    variantInfo[legacy] = catalog.actors[legacy]
+    parent.looks[look] = { rig: legacy }
+  }
   delete catalog.actors[legacy]
 }
 const scene = new T.Scene(),
@@ -205,6 +207,7 @@ const sky = new T.HemisphereLight(0xffffff, 0xffeded, 1.8)
 const key = new T.DirectionalLight(0xfff4ec, 1.65)
 key.position.set(3, 6, 5)
 scene.add(sky, key)
+
 let bg = '#bcc9ee',
   map,
   mapKey,
@@ -227,6 +230,7 @@ const marks = new T.Group()
 guides.add(marks)
 const ray = new T.Raycaster()
 const redraw = () => (dirty = true)
+const filters = createFilters(renderer, scene, camera, guides, sky, key, redraw, commit)
 orbit.addEventListener('change', () => {
   remember()
   redraw()
@@ -301,7 +305,7 @@ function render() {
   }
 
   scene.background = new T.Color(bg)
-  renderer.render(scene, camera)
+  filters.draw()
 }
 const movement = new Set()
 let exportingMovie = false
@@ -470,7 +474,8 @@ async function make(group, id, settings = {}) {
     settings = { ...settings, key: base, look, label: title(base) }
     id = base
   }
-  if (id === 'jasongrant' && settings.look === 'red') settings = { ...settings, look: 'original' }
+  if (id === 'jasongrant' && ['red', 'merc_blu'].includes(settings.look))
+    settings = { ...settings, look: settings.look === 'red' ? 'original' : 'blue' }
   const family = catalog[group][id]
   const rig = family.looks?.[settings.look]?.rig
   const alt = variantInfo[rig]
@@ -889,6 +894,7 @@ const animation = timeline({
       sample,
       dialog,
       renderer,
+      draw: filters.draw,
       scene,
       camera,
       guides,
@@ -916,6 +922,7 @@ function snapshot() {
     animation: animation.state,
     name: $('name').value,
     mapKey,
+    filters: filters.state(),
     seasons,
     visible: map?.visible,
     items: items.map(serialize),
@@ -959,6 +966,7 @@ async function restore(json) {
     transform.detach()
     for (const i of [...items]) dropItem(i)
     animation.load(s.animation)
+    filters.load(s.filters)
     seasons = s.seasons || {}
     for (const [id, tags] of Object.entries(seasons)) {
       if (tags.includes('xmas'))
@@ -2651,6 +2659,7 @@ async function open() {
 async function setupNewsroom() {
   transform.detach()
   animation.load()
+  filters.load()
   for (const item of [...items]) dropItem(item)
   seasons = {}
   sky.intensity = 1.8
@@ -2766,7 +2775,7 @@ click('models', async () => {
 })
 click('export', () => {
   if (work) swapCamera()
-  imageDialog({ dialog, scene, camera, renderer, guides, redraw, resize, bg, name: $('name').value })
+  imageDialog({ draw: filters.draw, dialog, scene, camera, renderer, guides, redraw, resize, bg, name: $('name').value })
 })
 click('help', () =>
   dialog(

@@ -3517,7 +3517,9 @@
             "mouth": "actors/vio/shadow_mouth.png"
           },
           "body_color": "actors/vio/shadow_body_color.webp",
-          "body_clean": "actors/vio/shadow_body_clean.webp"
+          "body_clean": "actors/vio/shadow_body_clean.webp",
+          "mittens": "actors/vio/shadow_mittens.png",
+          "seams": "actors/vio/shadow_seams.png"
         },
         "shadow_black_red_eyes": {
           "panels": {
@@ -3530,7 +3532,9 @@
             "mouth": "actors/vio/shadow_black_red_eyes_mouth.png"
           },
           "body_color": "actors/vio/shadow_black_red_eyes_body_color.webp",
-          "body_clean": "actors/vio/shadow_black_red_eyes_body_clean.webp"
+          "body_clean": "actors/vio/shadow_black_red_eyes_body_clean.webp",
+          "mittens": "actors/vio/shadow_black_red_eyes_mittens.png",
+          "seams": "actors/vio/shadow_black_red_eyes_seams.png"
         },
         "shadow_red_eyes": {
           "panels": {
@@ -3556,7 +3560,9 @@
             "mouth": "actors/vio/shadow_red_eyes_white_skin_mouth.png"
           },
           "body_color": "actors/vio/shadow_red_eyes_white_skin_body_color.webp",
-          "body_clean": "actors/vio/shadow_red_eyes_white_skin_body_clean.webp"
+          "body_clean": "actors/vio/shadow_red_eyes_white_skin_body_clean.webp",
+          "mittens": "actors/vio/shadow_red_eyes_white_skin_mittens.png",
+          "seams": "actors/vio/shadow_red_eyes_white_skin_seams.png"
         }
       }
     },

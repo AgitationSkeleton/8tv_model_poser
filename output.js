@@ -1,5 +1,5 @@
 ﻿const $ = (id) => document.getElementById(id)
-export function imageDialog({ dialog, scene, camera, renderer, guides, redraw, resize, bg, name }) {
+export function imageDialog({ draw, dialog, scene, camera, renderer, guides, redraw, resize, bg, name }) {
   dialog(
     'Export image',
     `
@@ -71,7 +71,7 @@ export function imageDialog({ dialog, scene, camera, renderer, guides, redraw, r
         camera.updateProjectionMatrix()
         renderer.setPixelRatio(1)
         renderer.setSize(x, y, false)
-        renderer.render(scene, camera)
+        draw()
         cv.width = x
         cv.height = y
         cv.getContext('2d').drawImage(renderer.domElement, 0, 0)

@@ -6,6 +6,12 @@ Build a shot with the cast and sets of **8TV News** and **Fly Leno**. Pose chara
 
 **New** starts a fresh newsroom take with Vivian smiling and waving, the default camera and an empty timeline. If that take name is already saved, the editor picks the next available number. Reopening the editor still resumes your latest autosave.
 
+## Render filters
+
+Open **Filters** at the top right of the viewport. Choose **8TV News · PS1** for the stream’s 270-line pixel grid, snapped vertices, partial affine textures, vertex lighting, distance fog and dithered 15-bit color. **N64** uses a 240-line frame with three-point texture filtering. **16-bit arcade**, **Four-tone handheld** and **Cel shading** offer other styles.
+
+Mix **CRT scanlines** and **Pixel dither** into any renderer. **Reset** restores Standard. Filters save with the scene and apply to stills and movies. They leave model exports and editor controls unchanged.
+
 ## Make your first shot
 
 1. **Pick a set.** Open **Maps** and click a thumbnail. Choose **Empty studio** for a cutout. Use the menu in the upper left of the viewport to try the set's camera angles. Seasonal decorations are optional.
