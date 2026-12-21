@@ -2648,6 +2648,30 @@ async function open() {
     storageError()
   }
 }
+async function setupNewsroom() {
+  transform.detach()
+  animation.load()
+  for (const item of [...items]) dropItem(item)
+  seasons = {}
+  sky.intensity = 1.8
+  key.intensity = 1.65
+  bg = '#bcc9ee'
+  mode = 'select'
+  space = 'local'
+  clean = grid.visible = false
+  $('grid').classList.remove('on')
+  $('timeline').open = desktopTimeline = false
+  category = 'actors'
+  $('search').value = ''
+  await setMap('newsroom_desk')
+  const first = await make('actors', 'vivian', { face: 'Smile' })
+  first.root.position.set(0, 0, 2.2)
+  pose(first, 'Wave')
+  select(first)
+  library()
+  $('assets').scrollTop = 0
+}
+
 async function startSession() {
   let latest,
     unavailable = false
@@ -2664,19 +2688,12 @@ async function startSession() {
       status('Restored autosave')
       toast('Resumed ' + latest.name)
     } catch {
-      for (const it of [...items]) dropItem(it)
-      animation.load()
-      seasons = {}
       latest = null
       toast('Could not resume the last scene. Check Open for earlier saves.', 6000)
     }
   }
   if (!latest) {
-    await setMap('newsroom_desk')
-    const first = await make('actors', 'vivian', { face: 'Smile' })
-    first.root.position.set(0, 0, 2.2)
-    pose(first, 'Wave')
-    select(first)
+    await setupNewsroom()
     if ($('toast').textContent === 'Preparing the studio…') toast('')
   }
   commit()
@@ -2700,18 +2717,14 @@ click('save', save)
 click('open', open)
 click('new', () =>
   run(async () => {
-    transform.detach()
-    for (const i of [...items]) dropItem(i)
     newDraft()
-    $('name').value = 'Untitled'
-    sky.intensity = 1.8
-    key.intensity = 1.65
-    bg = '#bcc9ee'
-    animation.load()
-    seasons = {}
-    await setMap('')
-    select(null)
-    library()
+    const base = $('name').defaultValue
+    const taken = new Set((await named().catch(() => [])).map((save) => save.name))
+    let name = base
+    for (let i = 2; taken.has(name); i++) name = base.replace(/ 01$/, '') + ' ' + String(i).padStart(2, '0')
+    $('name').value = name
+    await setupNewsroom()
+    layout()
   }),
 )
 click('undo', () => step(-1))

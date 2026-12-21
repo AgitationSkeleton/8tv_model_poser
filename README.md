@@ -4,6 +4,8 @@ Build a shot with the cast and sets of **8TV News** and **Fly Leno**. Pose chara
 
 ![The opening newsroom scene with Vivian waving, the cast library on the left and expressions and clothing on the right](screenshots/studio.png)
 
+**New** starts a fresh newsroom take with Vivian smiling and waving, the default camera and an empty timeline. If that take name is already saved, the editor picks the next available number. Reopening the editor still resumes your latest autosave.
+
 ## Make your first shot
 
 1. **Pick a set.** Open **Maps** and click a thumbnail. Choose **Empty studio** for a cutout. Use the menu in the upper left of the viewport to try the set's camera angles. Seasonal decorations are optional.
