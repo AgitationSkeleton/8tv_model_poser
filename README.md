@@ -79,7 +79,7 @@ Open the local URL printed by Vite. For editing, use `npm run dev`. The producti
 
 ## How it works
 
-Three.js renders the scene. The library contains 34 listed cast entries, 27 sets and 134 listed props. Some cast entries switch rigs when you change colors. Nimpini also supports a camera-facing sprite. Models and textures load as needed. The timeline samples scene keys for playback and export. Rendering, encoding and saving happen on your device.
+Three.js renders the scene. The library contains 35 listed cast entries, 27 sets and 134 listed props. Some cast entries switch rigs when you change colors. Nimpini also supports a camera-facing sprite. Models and textures load as needed. The timeline samples scene keys for playback and export. Rendering, encoding and saving happen on your device.
 
 The included art comes from 8TV News and Fly Leno. Browser assets are downloadable. This repository grants no blanket license to redistribute the artwork. See [dependency notices](public/licenses/) for the bundled libraries. The [asset inventory](assets.sha256) records the SHA-256 digest of each library file. Run `npm run verify` after building to compare the library and the Pages copy against it.
 

@@ -1089,7 +1089,7 @@ function library() {
       .join(''),
   )
   const query = $('search').value.toLowerCase().trim()
-  const names = Object.keys(catalog[category]).filter((key) => key !== 'cap_santa_trim' && key !== 'rattatewi')
+  const names = Object.keys(catalog[category]).filter((key) => key !== 'cap_santa_trim')
   if (category === 'actors')
     names.sort(
       (a, b) =>

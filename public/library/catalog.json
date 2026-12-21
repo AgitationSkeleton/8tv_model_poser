@@ -2597,7 +2597,7 @@
     },
     "rattatewi": {
       "height_m": 1.62,
-      "source_height_m": 0.9979,
+      "source_height_m": 0.998,
       "panels": {
         "brow_viewer_left": {
           "node": "brow_viewer_left",
@@ -2618,7 +2618,10 @@
           ],
           "uv_cell_width": 0.166667,
           "hide_at_zero": true,
-          "retouch": null
+          "retouch": {
+            "texture": "actors/rattatewi/activation_0.png",
+            "channel": "b"
+          }
         },
         "brow_viewer_right": {
           "node": "brow_viewer_right",
@@ -2639,7 +2642,10 @@
           ],
           "uv_cell_width": 0.166667,
           "hide_at_zero": true,
-          "retouch": null
+          "retouch": {
+            "texture": "actors/rattatewi/activation_1.png",
+            "channel": "r"
+          }
         },
         "cheek_viewer_left": {
           "node": "cheek_viewer_left",
@@ -2697,7 +2703,10 @@
           ],
           "uv_cell_width": 0.142857,
           "hide_at_zero": true,
-          "retouch": null
+          "retouch": {
+            "texture": "actors/rattatewi/activation_0.png",
+            "channel": "r"
+          }
         },
         "eye_viewer_right": {
           "node": "eye_viewer_right",
@@ -2719,7 +2728,10 @@
           ],
           "uv_cell_width": 0.142857,
           "hide_at_zero": true,
-          "retouch": null
+          "retouch": {
+            "texture": "actors/rattatewi/activation_0.png",
+            "channel": "g"
+          }
         },
         "mouth": {
           "node": "mouth",
@@ -2741,7 +2753,10 @@
           ],
           "uv_cell_width": 0.142857,
           "hide_at_zero": true,
-          "retouch": null
+          "retouch": {
+            "texture": "actors/rattatewi/activation_1.png",
+            "channel": "g"
+          }
         }
       },
       "presets": {
@@ -2821,26 +2836,20 @@
       "body_node": "Body",
       "file": "actors/rattatewi/model.glb",
       "portraits": {
-        "angry": "actors/rattatewi/portraits/angry.png",
-        "annoyed": "actors/rattatewi/portraits/annoyed.png",
-        "blink": "actors/rattatewi/portraits/blink.png",
-        "excited": "actors/rattatewi/portraits/excited.png",
-        "happy": "actors/rattatewi/portraits/happy.png",
         "neutral": "actors/rattatewi/portraits/neutral.png",
-        "sad": "actors/rattatewi/portraits/sad.png",
-        "shocked": "actors/rattatewi/portraits/shocked.png",
-        "sleepy": "actors/rattatewi/portraits/sleepy.png",
-        "smile": "actors/rattatewi/portraits/smile.png",
+        "happy": "actors/rattatewi/portraits/happy.png",
+        "blink": "actors/rattatewi/portraits/blink.png",
+        "annoyed": "actors/rattatewi/portraits/annoyed.png",
         "surprised": "actors/rattatewi/portraits/surprised.png",
         "talking": "actors/rattatewi/portraits/talking.png",
-        "tired": "actors/rattatewi/portraits/tired.png",
-        "wink": "actors/rattatewi/portraits/wink.png",
-        "worried": "actors/rattatewi/portraits/worried.png"
+        "worried": "actors/rattatewi/portraits/worried.png",
+        "wink": "actors/rattatewi/portraits/wink.png"
       },
       "thumb": "actors/rattatewi/portraits/neutral.png",
       "looks": {
         "original": {
-          "body_color": "actors/rattatewi/body_color.png"
+          "body_color": "actors/rattatewi/body_color.png",
+          "body_clean": "actors/rattatewi/body_clean.png"
         }
       }
     },

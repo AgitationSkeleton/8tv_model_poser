@@ -328,7 +328,7 @@ const bindings = {
 export function prepareRig(item) {
   let mittens = false
   item.object.traverse((n) => {
-    if (n.isMesh && /mitten/i.test(n.name)) mittens = true
+    if (/mitten/i.test(n.name)) mittens = true
   })
   if (mittens) {
     item.bones = item.bones.filter((b) => {
