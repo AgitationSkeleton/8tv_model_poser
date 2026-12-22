@@ -282,6 +282,14 @@ scene.onBeforeRender = (_, __, viewCamera) => {
     card.updateMatrixWorld(true)
   }
   for (const it of items) {
+    // Keep the cone upright relative to Nimpini while the crown follows his head.
+    const hat = it.wizardHat
+    if (hat && !it.card?.visible) {
+      hat.quaternion.identity()
+      for (let n = hat.parent; n && n !== it.root; n = n.parent) hat.quaternion.premultiply(n.quaternion)
+      hat.quaternion.invert().normalize()
+      hat.updateMatrixWorld(true)
+    }
     if (!it.card?.visible) continue
     const m = viewCamera.matrixWorld.elements
     it.card.rotation.y = Math.atan2(m[8], m[10])

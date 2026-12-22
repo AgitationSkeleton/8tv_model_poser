@@ -67,12 +67,13 @@ const names = [
   'Right shoulder',
   'Right elbow',
   'Right hand',
+  'Neck',
   'Head',
-  'Head detail 1',
-  'Head detail 2',
+  'Head detail',
 ]
 export function dress(it) {
   const obj = it.object
+  it.wizardHat = obj.getObjectByName('WizardHat')
   for (const b of it.bones) b.userData.control = names[Number(b.name.slice(4))]
   it.clips = obj.animations.map((clip) => ({
     name: clip.name,

@@ -24,6 +24,12 @@ function copyModel(entry, reference, world) {
     src.children.forEach((child, i) => prepare(child, dst.children[i]))
   }
   prepare(root, copy)
+  if (reference && item?.wizardHat) {
+    const hat = copy.getObjectByName('WizardHat')
+    hat.quaternion.identity()
+    for (let n = hat.parent; n && n !== copy; n = n.parent) hat.quaternion.premultiply(n.quaternion)
+    hat.quaternion.invert().normalize()
+  }
   return copy
 }
 
