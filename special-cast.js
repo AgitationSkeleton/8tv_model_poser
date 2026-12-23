@@ -75,6 +75,10 @@ export function dress(it) {
   const obj = it.object
   it.wizardHat = obj.getObjectByName('WizardHat')
   for (const b of it.bones) b.userData.control = names[Number(b.name.slice(4))]
+  bindClips(it)
+}
+export function bindClips(it) {
+  const obj = it.object
   it.clips = obj.animations.map((clip) => ({
     name: clip.name,
     duration: clip.duration,

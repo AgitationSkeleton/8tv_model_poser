@@ -3,6 +3,7 @@ import {
   flyLabels,
   setupCast,
   dress,
+  bindClips,
   applyClip,
   syncCard,
   migrate,
@@ -118,6 +119,11 @@ const esc = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').re
 const title = (k) =>
   flyLabels[k] ||
   {
+    camdroid_classic: 'Camdroid (Open Fortress)',
+    camdroid_combat: 'Camdroid (Combat)',
+    maxwell_bowl: 'Maxwell - Food bowl',
+    maxwell_food_bag: 'Maxwell - Food bag',
+    maxwell_kibble: 'Maxwell - Kibble',
     cialanky: 'Torston',
     nimpini: 'The Great Nimpini',
     cap_santa_trim: 'Santa cap trim + pom-pom',
@@ -580,6 +586,11 @@ async function make(group, id, settings = {}) {
         const scale = 0.1824 / bounds.getSize(new V()).y
         obj.scale.multiplyScalar(scale)
         obj.position.y -= bounds.min.y * scale
+      }
+      if (info.security) {
+        bindClips(item)
+        item.lastClip = info.armed ? 'Stand' : 'Idle'
+        if (!info.armed) applyClip(item.clips.find(c => c.name === 'Idle'), 0)
       }
       prepareRig(item)
       await appearance(item)
@@ -2115,10 +2126,10 @@ function specialLook(it) {
   if (!toggle.checked) clipControls(it)
 }
 function clipControls(it) {
-  heading('Nimpini animations')
+  heading(it.info.security ? 'Camdroid animations' : 'Nimpini animations')
   const box = pick(
     it.clips.map((c) => c.name),
-    it.lastClip || 'rest',
+    it.lastClip || (it.info.security ? it.clips[0].name : 'rest'),
     (name) => {
       it.lastClip = name
       slider.value = 0
@@ -2243,6 +2254,7 @@ function looks(it) {
     menu.id = 'look'
     menu.options[0].textContent =
       { anon_red: 'Red', rob: 'R.O.B.', jasongrant: 'Red', vio: 'Vio' }[s.key] || 'Original'
+    if (d.security) menu.options[0].textContent = 'Red'
     if (s.key === 'vivian') {
       const labels = {
         original: '8 - Sweater',
@@ -2459,7 +2471,8 @@ function inspect() {
   } else {
     if (tab === 'Pose') {
       if (it.clips) clipControls(it)
-      else presetPicker(it)
+      if (it.info.security && !it.info.armed) presetPicker(it)
+      else if (!it.clips) presetPicker(it)
       heading('Bone')
       const list = it.bones
         .slice()

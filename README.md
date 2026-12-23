@@ -1,5 +1,7 @@
 # 8TV Model Poser
 
+**Redchanit Secret Base** has 16 camera views. Find Camdroid, Camdroid (Combat) and Camdroid (Open Fortress) in Cast. Choose a color under Look, then use Pose to scrub a clip or insert editable timeline keys. Search Props for Maxwell or Combat SMG. The classic robot and Mercenary motion data come from Open Fortress. The facility is adapted from secret_facility.bsp and Team Fortress 2 assets.
+
 **Vivian** wears the green 8 by default. Select her and open **Color & outfit** to switch between the 8 and clover on either the sweater or the GCCX work jacket. Both sweater versions support color changes.
 
 Build a shot with the cast and sets of **8TV News** and **Fly Leno**. Pose characters, dress the set, cut between cameras and export a still or a short animation. The editor runs in your browser using WebGL 2.

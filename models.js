@@ -96,6 +96,18 @@ function assign(mesh, tex) {
   mesh.material.needsUpdate = true
 }
 // Keep the embedded maps for the regular Link looks and for switching back.
+const basePaint = new WeakMap()
+async function enamel(item, look, token) {
+  const maps = new Map(await Promise.all(Object.entries(look.paint || {}).map(async ([name,path]) => [name,await texture(path)])))
+  if (item.token !== token) return
+  item.object.traverse(node => {
+    if (!node.isMesh) return
+    const mat = node.material
+    if (!basePaint.has(mat)) basePaint.set(mat, mat.map)
+    mat.map = maps.get(mat.name) || basePaint.get(mat)
+    mat.needsUpdate = true
+  })
+}
 const originalGloves = new WeakMap()
 async function gloves(item,look,token) {
   const [shell,seams] = await Promise.all([look.mittens,look.seams].map(path=>path?texture(path):null))
@@ -123,6 +135,7 @@ export async function appearance(item) {
   }
   const token = (item.token = Symbol())
   const look = info.looks[s.look] || info.looks.original
+  if (info.security) return enamel(item, look, token)
   if(s.key==='vio'){
     await gloves(item,look,token)
     if(item.token!==token)return
@@ -306,6 +319,9 @@ export function pose(item, name) {
 // Rest-space crown measurements in metres for the shipped meshes. Each row is
 // width, depth, centre X/Z and top Y. Ignore protruding ears, bows and long hair.
 const crowns = {
+  camdroid: [.245,.245,0,.012,1.62],
+  camdroid_combat: [.245,.245,0,-.023,1.714],
+  camdroid_classic: [.232,.218,0,-.023,1.685],
   21: [0.321, 0.367, 0, 0, 1.62],
   alto: [0.451, 0.501, 0, 0.045, 1.62],
   anon_green: [0.237, 0.293, 0, 0, 1.62],
@@ -367,12 +383,21 @@ export function prepareRig(item) {
     return
   }
   const head =
-    item.bones.find((b) => /^(Head|rob_head)$/i.test(boneName(b))) ||
+    item.bones.find((b) => /^(Head|rob_head|bip_head)$/i.test(boneName(b))) ||
     item.bones.find((b) => b.name === 'body') ||
     item.object
   item.root.updateMatrixWorld(true)
   item.head = head
   item.headInverse = head.matrixWorld.clone().invert().multiply(item.root.matrixWorld)
+  if (item.info.armed) {
+    // The Mercenary skeleton starts crouched. Mount hats in the source bind space.
+    item.object.traverse(node => {
+      if (!node.isSkinnedMesh) return
+      const index = node.skeleton.bones.indexOf(head)
+      if (index >= 0) item.headInverse.copy(node.skeleton.boneInverses[index])
+        .multiply(new T.Matrix4().makeScale(1/1.62,1/1.62,1/1.62))
+    })
+  }
   // The Link trim is authored in the unposed Body mesh's coordinates.
   if (item.settings.key === 'vio') {
     const body = item.object.getObjectByName('Body')

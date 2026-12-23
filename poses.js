@@ -83,6 +83,7 @@ const robot = {
 export function presets(it) {
   const key = it.settings.key,
     id = it.rig === 'fcr' ? 'fcr' : key
+  if (it.info?.armed) return { 'Combat clips': it.clips.map(c => c.name) }
   const groups = {}
   const add = (group, names) => {
     if (names.length) groups[group] = names
@@ -153,6 +154,11 @@ function rotations(group, name) {
 }
 export function applyPreset(it, group, name) {
   reset(it)
+  if (group === 'Combat clips') {
+    const clip = it.clips.find(c => c.name === name)
+    for (const sample of clip.tracks) sample(clip.duration * .5)
+    return
+  }
   const key = it.settings.key
   if (it.info?.poses) {
     for (const [id, angles] of Object.entries(it.info.poses[name] || {}))
