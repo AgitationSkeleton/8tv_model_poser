@@ -17,6 +17,9 @@ export function tile(rig, key) {
 export function visualPicker(box, it, category, title) {
   const rig = it.rig || it.settings.key
   const preview = (value) => {
+    if (category === 'model' && it.info.security)
+      return tile(value === 'combat' ? 'camdroid_combat' : 'camdroid', 'look|' + it.settings.look)
+    if (category === 'look' && it.info.security) return tile(rig, 'look|' + value)
     const source =
       category === 'look'
         ? value === it.settings.look

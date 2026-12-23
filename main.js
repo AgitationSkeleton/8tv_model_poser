@@ -119,8 +119,8 @@ const esc = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').re
 const title = (k) =>
   flyLabels[k] ||
   {
-    camdroid_classic: 'Camdroid (Open Fortress)',
-    camdroid_combat: 'Camdroid (Combat)',
+    camdroid: 'Camdroid',
+
     maxwell_bowl: 'Maxwell - Food bowl',
     maxwell_food_bag: 'Maxwell - Food bag',
     maxwell_kibble: 'Maxwell - Kibble',
@@ -491,10 +491,12 @@ async function make(group, id, settings = {}) {
   if (id === 'jasongrant' && ['red', 'merc_blu'].includes(settings.look))
     settings = { ...settings, look: settings.look === 'red' ? 'original' : 'blue' }
   const family = catalog[group][id]
-  const rig = family.looks?.[settings.look]?.rig
+  const rig = id === 'camdroid' && settings.combat ? 'camdroid_combat' : family.looks?.[settings.look]?.rig
   const alt = variantInfo[rig]
   const clover = rig === 'vivian_clover' ? family.clover : null
-  const info = clover
+  const info = rig === 'camdroid_combat'
+    ? { ...family, ...family.combat, armed: true }
+    : clover
     ? { ...family, ...clover, thumb: clover.portraits.neutral || family.thumb }
     : alt
       ? { ...alt, looks: { ...family.looks, [settings.look]: alt.looks.original } }
@@ -820,7 +822,7 @@ async function applyFrame(a, b, t) {
     }
     const s = left.settings,
       end = right.settings
-    if (s.group === 'actors' && catalog.actors[s.key].looks[s.look]?.rig !== it.rig) {
+    if (s.group === 'actors' && (s.key === 'camdroid' && s.combat ? 'camdroid_combat' : catalog.actors[s.key].looks[s.look]?.rig) !== it.rig) {
       const next = await spawn(left)
       items.pop()
       if (active === it) {
@@ -862,7 +864,7 @@ async function applyFrame(a, b, t) {
     blend(it.root, left.transform, right.transform, t)
     for (const bone of it.bones) {
       const l = left.bones[bone.name],
-        r = right.bones[bone.name]
+        r = it.info.security && !!s.combat !== !!end.combat ? l : right.bones[bone.name]
       const init = it.initial.get(bone),
         q = it.rest.get(bone)
       if (!l && !r) {
@@ -2170,6 +2172,28 @@ function looks(it) {
       inspect()
     })
   if (s.key === 'maxwell' || s.key === 'nimpini') return specialLook(it)
+  if (d.security) {
+    heading('Camdroid model')
+    const modelChoice = pick(['standard', 'combat'], s.combat ? 'combat' : 'standard', value => {
+      const combat = value === 'combat'
+      if (combat === !!s.combat) return
+      run(async () => {
+        const spec = serialize(it)
+        // The two skeletons have different joints. Keep a separate pose for each.
+        spec.settings = { ...s, combat, otherPose: spec.bones }
+        spec.bones = s.otherPose || {}
+        const replacement = await spawn(spec)
+        const slot = items.indexOf(it)
+        items.pop()
+        transform.detach()
+        dropItem(it)
+        items.splice(slot, 0, replacement)
+        select(replacement)
+      })
+    })
+    modelChoice.id = 'camdroidModel'
+    visualPicker(modelChoice, it, 'model', 'Camdroid model')
+  }
   if (s.key === 'kybo_rin') {
     heading('Fly Leno')
     const label = el('label', 'Ignite crossguard saber', row())
@@ -2233,7 +2257,7 @@ function looks(it) {
   if (Object.keys(d.looks).length > 1) {
     heading('Color & outfit')
     const menu = pick(Object.keys(d.looks), s.look, (v) => {
-      const rig = catalog.actors[s.key].looks[v]?.rig
+      const rig = d.security ? it.rig : catalog.actors[s.key].looks[v]?.rig
       if (rig !== it.rig) {
         run(async () => {
           const spec = serialize(it)

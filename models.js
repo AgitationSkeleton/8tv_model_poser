@@ -321,7 +321,7 @@ export function pose(item, name) {
 const crowns = {
   camdroid: [.245,.245,0,.012,1.62],
   camdroid_combat: [.245,.245,0,-.023,1.714],
-  camdroid_classic: [.232,.218,0,-.023,1.685],
+
   21: [0.321, 0.367, 0, 0, 1.62],
   alto: [0.451, 0.501, 0, 0.045, 1.62],
   anon_green: [0.237, 0.293, 0, 0, 1.62],
@@ -455,7 +455,7 @@ export function fit(item) {
     item.root.updateMatrixWorld(true)
     return
   }
-  const [w, d, x, z, top] = crowns[s.key]
+  const [w, d, x, z, top] = crowns[item.info.armed ? 'camdroid_combat' : s.key]
   const [diameter, depth, seat, pitch] = bindings[s.hat]
   const sx = w / diameter,
     sz = d / depth

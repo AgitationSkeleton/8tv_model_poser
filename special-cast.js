@@ -29,6 +29,11 @@ export async function setupCast(catalog) {
 }
 export function migrate(data) {
   const convert = (s) => {
+    if (s.key === 'camdroid_combat' || s.key === 'camdroid_classic') {
+      if (['Camdroid (Open Fortress)', 'Camdroid (Combat)', 'Camdroid Combat', 'Camdroid Classic'].includes(s.label)) s.label = 'Camdroid'
+      s.key = 'camdroid'
+      s.combat = true
+    }
     if (s.key === 'merc_blu' || (s.key === 'jasongrant' && s.look === 'merc_blu')) {
       if (s.key === 'merc_blu') s.label = 'Jason Grant'
       s.key = 'jasongrant'
