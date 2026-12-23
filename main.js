@@ -1,3 +1,4 @@
+import { bindMerchant, merchantDetails } from './merchant.js'
 import { createFilters } from './filters.js'
 import {
   flyLabels,
@@ -120,6 +121,8 @@ const title = (k) =>
   flyLabels[k] ||
   {
     camdroid: 'Camdroid',
+    morshu: 'Morshu',
+    morshu_shop: "Morshu's Shop",
 
     maxwell_bowl: 'Maxwell - Food bowl',
     maxwell_food_bag: 'Maxwell - Food bag',
@@ -377,6 +380,7 @@ function aim(pos, at, fov) {
 }
 function resetCam() {
   if (mapKey === 'newsroom_desk' || !map) aim([0, 1.22, 5.45], [0, 0.88, 2.2], 36)
+  else if (mapKey === 'morshu_shop') aim([0, 1.55, 1.94], [0, 1.3, 0], 45)
   else if (map.cameras.length) useCam(0)
   else aim([3, 2.2, 5], [0, 1, 0], 48)
 }
@@ -589,6 +593,7 @@ async function make(group, id, settings = {}) {
         obj.scale.multiplyScalar(scale)
         obj.position.y -= bounds.min.y * scale
       }
+      if (id === 'morshu') bindMerchant(item)
       if (info.security) {
         bindClips(item)
         item.lastClip = info.armed ? 'Stand' : 'Idle'
@@ -1076,6 +1081,7 @@ async function insert(group, id, where) {
         it.settings.fov = camera.fov
       }
     } else if (it.light) placeDevice(it, p.clone().add(new V(0, 1.8, 0.65)), p)
+    else if (!where && id === 'morshu' && mapKey === 'morshu_shop') it.root.position.set(0, 0, 0)
     else it.root.position.copy(p)
 
     if (id === 'kybo_rin') applyPreset(it, 'Fly Leno', 'brandish')
@@ -2128,7 +2134,7 @@ function specialLook(it) {
   if (!toggle.checked) clipControls(it)
 }
 function clipControls(it) {
-  heading(it.info.security ? 'Camdroid animations' : 'Nimpini animations')
+  heading(it.settings.key === 'morshu' ? 'Morshu animations' : it.info.security ? 'Camdroid animations' : 'Nimpini animations')
   const box = pick(
     it.clips.map((c) => c.name),
     it.lastClip || (it.info.security ? it.clips[0].name : 'rest'),
@@ -2226,6 +2232,7 @@ function looks(it) {
         img(pic) + '<span>' + esc(face) + '</span>',
         () => {
           s.face = face
+          if (s.key === 'morshu') merchantDetails(it)
           s.cells = {}
           if (d.mouth_morph) {
             s.mouth = d.presets[face][d.mouth_morph]
@@ -2403,6 +2410,7 @@ function looks(it) {
   }
 }
 function mouth(it) {
+  if (it.settings.key === 'morshu') return merchantDetails(it)
   it.object.traverse((n) => {
     const i = n.morphTargetDictionary?.[it.info.mouth_morph]
     if (i != null) n.morphTargetInfluences[i] = it.settings.mouth || 0
