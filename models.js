@@ -185,7 +185,7 @@ export async function appearance(item) {
   const dst = new ImageData(new Uint8ClampedArray(src.data), width, height)
   const target = hair ? new T.Color(s.hair).convertLinearToSRGB().toArray() : null
   const colors =
-    s.look === 'original' &&
+    (s.look === 'original' || s.look === 'clover') &&
     info.hair &&
     {
       red: [
@@ -326,6 +326,7 @@ const crowns = {
   rob: [0.32, 0.35, 0, 0.026, 0.7],
   teagan: [0.474, 0.454, -0.019, 0.023, 1.62],
   vio: [0.446, 0.521, 0, 0.033, 1.62],
+  helena: [0.30, 0.30, 0, 0.01, 1.63],
   vivian: [0.46, 0.493, 0.013, 0.055, 1.62],
 }
 // Opening diameters from the source meshes, plus depth of the band below
@@ -396,7 +397,7 @@ export async function headwear(item, props) {
     })
   if (!s.hat) return
   const fits = props[s.hat].fits
-  item.wearFit = fits?.[s.look] || fits?.[s.key]
+  item.wearFit = fits?.[s.look] || fits?.[s.key] || item.info.hatFit
   const hat = await model(props[s.hat].file)
   if (id !== item.hatToken) {
     disposeTree(hat)

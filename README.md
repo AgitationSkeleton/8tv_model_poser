@@ -1,5 +1,7 @@
 # 8TV Model Poser
 
+**Vivian** wears the green 8 by default. Select her and open **Color & outfit** to switch between the 8 and clover on either the sweater or the GCCX work jacket. Both sweater versions support color changes.
+
 Build a shot with the cast and sets of **8TV News** and **Fly Leno**. Pose characters, dress the set, cut between cameras and export a still or a short animation. The editor runs in your browser using WebGL 2.
 
 ![The opening newsroom scene with Vivian waving, the cast library on the left and expressions and clothing on the right](screenshots/studio.png)

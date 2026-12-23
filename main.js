@@ -487,7 +487,10 @@ async function make(group, id, settings = {}) {
   const family = catalog[group][id]
   const rig = family.looks?.[settings.look]?.rig
   const alt = variantInfo[rig]
-  const info = alt
+  const clover = rig === 'vivian_clover' ? family.clover : null
+  const info = clover
+    ? { ...family, ...clover, thumb: clover.portraits.neutral || family.thumb }
+    : alt
       ? { ...alt, looks: { ...family.looks, [settings.look]: alt.looks.original } }
       : family,
     root = new T.Group()
@@ -2240,10 +2243,19 @@ function looks(it) {
     menu.id = 'look'
     menu.options[0].textContent =
       { anon_red: 'Red', rob: 'R.O.B.', jasongrant: 'Red', vio: 'Vio' }[s.key] || 'Original'
+    if (s.key === 'vivian') {
+      const labels = {
+        original: '8 - Sweater',
+        gccx_work_jacket: '8 - GCCX work jacket',
+        clover: 'Clover - Sweater',
+        clover_gccx_work_jacket: 'Clover - GCCX work jacket',
+      }
+      for (const option of menu.options) option.textContent = labels[option.value] || option.textContent
+    }
     visualPicker(menu, it, 'look', 'Color & outfit')
   }
   if (d.hair) {
-    if (s.look === 'original') {
+    if (s.look === 'original' || s.look === 'clover') {
       heading('Sweater colors')
       const palettes = {
         original: '#889842',
