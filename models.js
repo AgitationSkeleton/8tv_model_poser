@@ -41,9 +41,47 @@ export async function billboard(info) {
     }),
   )
 }
+// The onboarded mesh combines the cap and trousers in one green primitive.
+// Split it once in the loader cache, preserving all bind-space skin attributes.
+function splitMerchantCap(root) {
+  let green
+  root.traverse(n => {
+    if (!n.isSkinnedMesh) return
+    if (n.material.name === '135728') green = n
+    if (['78388c', 'b55bdf'].includes(n.material.name)) n.userData.merchantCap = true
+  })
+  if (!green) return
+  const source = green.geometry
+  const head = green.skeleton.bones.findIndex(b => b.name === 'mixamorigHead')
+  const onHead = i => source.attributes.skinIndex.getX(i) === head
+  const indices = Array.from(source.index.array)
+  const cap = indices.filter(onHead), legs = indices.filter(i => !onHead(i))
+  if (!cap.length || !legs.length) return
+  function part(indices) {
+    const geometry = new T.BufferGeometry()
+    const vertices = [...new Set(indices)]
+    const remap = new Map(vertices.map((v, i) => [v, i]))
+    for (const [name, attr] of Object.entries(source.attributes)) {
+      const size = attr.itemSize
+      const data = new attr.array.constructor(vertices.length * size)
+      vertices.forEach((v, i) => data.set(attr.array.subarray(v * size, (v + 1) * size), i * size))
+      geometry.setAttribute(name, new T.BufferAttribute(data, size, attr.normalized))
+    }
+    geometry.setIndex(indices.map(i => remap.get(i)))
+    return geometry
+  }
+  const hat = green.clone()
+  hat.geometry = part(cap)
+  hat.name = 'FeatheredCap'
+  hat.userData.merchantCap = true
+  green.geometry = part(legs)
+  green.parent.add(hat)
+}
+
 export async function model(file) {
   const original = await cached(file, async () => {
     const loaded = await loader.loadAsync(/^(blob:|https?:|data:)/.test(file) ? file : base + file)
+    if (file === 'actors/morshu/model.glb') splitMerchantCap(loaded.scene)
     loaded.scene.animations = loaded.animations
     return loaded.scene
   })
@@ -319,6 +357,7 @@ export function pose(item, name) {
 // Rest-space crown measurements in metres for the shipped meshes. Each row is
 // width, depth, centre X/Z and top Y. Ignore protruding ears, bows and long hair.
 const crowns = {
+  morshu: [0.435, 0.425, 0, 0.068, 1.624],
   camdroid: [.245,.245,0,.012,1.62],
   camdroid_combat: [.245,.245,0,-.023,1.714],
 
@@ -420,6 +459,11 @@ export async function headwear(item, props) {
     item.object.traverse((n) => {
       if (n.isMesh && ['NBox_N', 'GB_bow'].includes(n.material?.name)) n.visible = !s.hat
     })
+  if (s.key === 'morshu') {
+    item.object.traverse(n => {
+      if (n.userData.merchantCap) n.visible = !s.hat && s.featheredCap !== false
+    })
+  }
   if (!s.hat) return
   const fits = props[s.hat].fits
   item.wearFit = fits?.[s.look] || fits?.[s.key] || item.info.hatFit
@@ -467,7 +511,9 @@ export function fit(item) {
   const offset = ears ? (flat ? 0.41 : robot ? 0.38 : seat) : band
 
   const pivot = item.pivot
-  pivot.position.set(x + dx, top - w * offset + dy, z + dz)
+  // Keep the band above Morshu's raised eyebrows.
+  const lift = s.key === 'morshu' ? Math.min(ears ? 0.01 : 0.045, Math.max(0, (offset - 0.14) * 0.16)) : 0
+  pivot.position.set(x + dx, top - w * offset + dy + lift, z + dz)
   if (item.wearFit) {
     pivot.position.y = top - item.wearFit.sink + dy
     pivot.scale.setScalar(item.wearFit.scale * k)

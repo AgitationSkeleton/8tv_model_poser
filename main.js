@@ -593,16 +593,16 @@ async function make(group, id, settings = {}) {
         obj.scale.multiplyScalar(scale)
         obj.position.y -= bounds.min.y * scale
       }
-      if (id === 'morshu') bindMerchant(item)
       if (info.security) {
         bindClips(item)
         item.lastClip = info.armed ? 'Stand' : 'Idle'
         if (!info.armed) applyClip(item.clips.find(c => c.name === 'Idle'), 0)
       }
       prepareRig(item)
+      if (id === 'morshu') bindMerchant(item)
       await appearance(item)
       mouth(item)
-      if (s.hat) await headwear(item, catalog.props)
+      if (s.hat || id === 'morshu') await headwear(item, catalog.props)
     } else {
       const b = new T.Box3().setFromObject(obj, true)
       if (!b.isEmpty()) obj.position.y -= b.min.y
@@ -843,9 +843,10 @@ async function applyFrame(a, b, t) {
     const prev = it.settings
     const changed = (key) => JSON.stringify(prev[key]) !== JSON.stringify(s[key])
     const faceChanged = ['face', 'cells', 'look', 'shirt', 'hair', 'saberOn'].some(changed)
-    const hatChanged = changed('hat') || changed('fit')
+    const hatChanged = changed('hat') || changed('fit') || changed('featheredCap')
     // Keep the settings object used by inspector callbacks.
     Object.assign(prev, structuredClone(s))
+    if (s.key === 'morshu') prev.featheredCap = s.featheredCap !== false
     if (prev.key === 'vivian') prev.hair = ''
     if (prev.key === 'cialanky') prev.label = title(prev.key)
     if (it.marker)
@@ -2362,6 +2363,19 @@ function looks(it) {
     }
   }
   heading('Headwear')
+  if (s.key === 'morshu') {
+    const label = el('label', 'Feathered cap', row())
+    const toggle = el('input', '', label)
+    toggle.type = 'checkbox'
+    toggle.id = 'featheredCap'
+    toggle.checked = !s.hat && s.featheredCap !== false
+    toggle.onchange = () => run(async () => {
+      s.featheredCap = toggle.checked
+      if (toggle.checked) s.hat = ''
+      await headwear(it, catalog.props)
+      inspect()
+    })
+  }
   pick(
     ['none', ...Object.keys(catalog.props).filter((k) => catalog.props[k].hat && canWear(s.key, k))],
     s.hat || 'none',
